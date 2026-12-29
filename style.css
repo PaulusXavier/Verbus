@@ -669,3 +669,61 @@ dialog.mcd ul.okl{color:var(--muted)}
 #page .pdfx img{box-shadow:0 0 0 1px #c9d0d8}
 #page .pdfx.sel img{outline:3px solid var(--accent,#1d5fd1);outline-offset:1px}
 @media print{#page .pdfx img{box-shadow:none;outline:0 !important} #page .pdfx{break-inside:avoid}}
+
+/* Mascote e painel do Paulus (js/paulus-mascote.js e js/paulus-verbus.js) */
+#btnPaulus{position:fixed;right:18px;bottom:28px;z-index:40;width:76px;height:88px;padding:0;margin:0;border:0;background:none;cursor:pointer;line-height:0}
+#btnPaulus[hidden]{display:none}
+#btnPaulus:focus-visible{outline:2px solid var(--accent);border-radius:10px}
+#pvBalao{position:fixed;right:96px;bottom:70px;z-index:40;max-width:220px;padding:8px 11px;border:1px solid var(--line);border-radius:12px 12px 2px 12px;background:var(--bar);color:var(--ink);box-shadow:0 3px 12px rgba(0,0,0,.18);font:13px/1.35 var(--uifont,system-ui,sans-serif);cursor:pointer}
+#pvBalao[hidden]{display:none}
+.pvm{width:100%;height:100%;overflow:visible}
+.pvm-sombra{fill:rgba(0,0,0,.18)}
+.pvm-folha{fill:#fff;stroke:#2b579a;stroke-width:2.5;stroke-linejoin:round}
+.pvm-dobra{fill:#c5d8f5;stroke:#2b579a;stroke-width:2.5;stroke-linejoin:round}
+.pvm-faixa{fill:#2b579a}
+.pvm-linha{fill:none;stroke:#c5d8f5;stroke-width:2.5;stroke-linecap:round}
+.pvm-pe,.pvm-sobr,.pvm-boca,.pvm-sono{fill:none;stroke:#1c3a68;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.pvm-olhos,.pvm-boca-o,.pvm-pontos{fill:#1c3a68}
+.pvm-luz{fill:#fff}
+.pvm-caneta{fill:#f2b134;stroke:#1c3a68;stroke-width:1.5;stroke-linejoin:round}
+.pvm-pena{fill:#1c3a68}
+.pvm-marca,.pvm-sono,.pvm-boca-o,.pvm-sobr{display:none}
+.pvm-interroga,.pvm-z{fill:#2b579a;stroke:#fff;stroke-width:3;paint-order:stroke;font:700 18px system-ui,sans-serif}
+.pvm-olhos{transform-box:fill-box;transform-origin:center;animation:pvm-piscar 5s infinite}
+.pvm-corpo{animation:pvm-flutuar 3.6s ease-in-out infinite}
+.pvm[data-estado=atento] .pvm-sobr,.pvm[data-estado=duvida] .pvm-sobr,.pvm[data-estado=duvida] .pvm-interroga{display:inline}
+.pvm[data-estado=atento] .pvm-boca,.pvm[data-estado=duvida] .pvm-boca{d:path("M33 55h14")}
+.pvm[data-estado=ouvindo] .pvm-boca,.pvm[data-estado=dormindo] .pvm-boca,.pvm[data-estado=dormindo] .pvm-olhos{display:none}
+.pvm[data-estado=ouvindo] .pvm-boca-o,.pvm[data-estado=dormindo] .pvm-sono,.pvm[data-estado=dormindo] .pvm-z,.pvm[data-estado=pensando] .pvm-pontos{display:inline}
+.pvm[data-estado=pensando] .pvm-olhos{animation:pvm-olhar 1.6s ease-in-out infinite}
+.pvm[data-estado=escrevendo] .pvm-braco{animation:pvm-escrever .45s ease-in-out infinite alternate}
+.pvm-braco{transform-origin:65px 55px}
+@keyframes pvm-piscar{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes pvm-flutuar{50%{transform:translateY(-2.5px)}}
+@keyframes pvm-olhar{25%{transform:translate(-2px,-2px)}75%{transform:translate(2px,-2px)}}
+@keyframes pvm-escrever{to{transform:rotate(14deg)}}
+@media (prefers-reduced-motion:reduce){.pvm *{animation:none !important}}
+#paulusPainel{position:fixed;top:0;right:0;bottom:0;width:min(370px,100vw);z-index:60;display:flex;flex-direction:column;background:var(--bar);color:var(--ink);border-left:1px solid var(--line);box-shadow:-6px 0 18px rgba(0,0,0,.18);font:14px/1.45 var(--uifont,system-ui,sans-serif)}
+#paulusPainel[hidden]{display:none}
+/* em tela larga a folha abre espaço para o painel, em vez de ficar por baixo */
+@media (min-width:1000px){body.pv-aberto{padding-right:370px}}
+#paulusPainel header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 10px;background:#2b579a;color:#fff}
+#paulusPainel .pv-nome{display:flex;align-items:center;gap:8px}
+#paulusPainel .pv-nome .pvm{width:40px;height:46px}
+#paulusPainel .pv-x{border:0;background:transparent;color:#fff;font-size:16px;cursor:pointer;padding:6px 8px}
+#paulusPainel .pv-conversa{flex:1;overflow:auto;padding:10px 12px}
+#paulusPainel .pv-msg{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px;background:var(--paper);color:var(--paper-ink)}
+#paulusPainel .pv-eu{background:var(--accent-soft);color:var(--ink);margin-left:32px}
+#paulusPainel .pv-botoes{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+#paulusPainel .pv-botoes:empty{display:none}
+#paulusPainel .paulus-cmd{font:13px var(--uifont,system-ui,sans-serif);border:1px solid var(--line);border-radius:14px;padding:4px 11px;background:var(--paper);color:var(--paper-ink);cursor:pointer}
+#paulusPainel .pv-rodape{border-top:1px solid var(--line);padding:8px 12px}
+#paulusPainel .pv-linha{display:flex;gap:6px;align-items:flex-end}
+#paulusPainel textarea{flex:1;min-width:0;resize:vertical;font:inherit;border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:var(--paper);color:var(--paper-ink)}
+#paulusPainel .pv-enviar{border:0;border-radius:6px;padding:9px 14px;background:#2b579a;color:#fff;cursor:pointer}
+#paulusPainel .pv-enviar[hidden]{display:none}
+#paulusPainel .pv-aviso{color:var(--muted);font-size:12px;margin:4px 0 0}
+#paulusPainel .pv-fontes{font-size:12px;margin-top:6px}
+#paulusPainel .pv-svg{display:block;max-width:100%}
+@media (max-width:700px){#btnPaulus{width:58px;height:67px;right:8px}#pvBalao{right:70px;bottom:52px;max-width:180px}}
+@media print{#btnPaulus,#pvBalao,#paulusPainel{display:none !important}body.pv-aberto{padding-right:0}}
