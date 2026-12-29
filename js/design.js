@@ -234,4 +234,4 @@
     }
   })();
 
-  load().then(updateCount, updateCount);
+  load().then(updateCount, updateCount).then(()=>receberPedido());
