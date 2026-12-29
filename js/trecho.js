@@ -213,6 +213,7 @@
       d.showModal();
     }
 
+    window.VerbusSessao = { token, endpoint:ENDPOINT };   // o copiloto (paulus-verbus.js) usa a mesma sessão
     btn.addEventListener('mousedown', e=>e.preventDefault());
     btn.addEventListener('click', abrir);
   })();
