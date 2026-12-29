@@ -303,6 +303,10 @@ dialog button:hover{background:var(--accent-soft)}
 .vdlg select[size]{height:auto;padding:2px}
 .vdlg .vok{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
 .vdlg .vok:hover{filter:brightness(1.1);background:var(--accent)}
+.vdlg .trecho-rotulo{color:var(--muted);font-size:13px;margin-bottom:8px}
+.vdlg .trecho-dif{white-space:pre-wrap;max-height:30vh;overflow:auto;border:1px solid var(--line);border-radius:4px;padding:6px 8px;margin-top:4px;background:var(--paper);color:var(--paper-ink);font-size:14px}
+.vdlg .trecho-dif del{color:#b42318;background:#fde8e6}
+.vdlg .trecho-dif ins{color:#05603a;background:#dcf5e7;text-decoration:none}
 .vdlg canvas{max-width:100%;border:1px solid var(--line);background:#fff;margin-top:6px}
 .vdlg .cq{color:var(--muted);font-size:13px;font-style:italic}
 .vdlg .crop{position:relative;max-height:62vh;overflow:auto;cursor:crosshair;user-select:none;touch-action:none;border:1px solid var(--line)}
